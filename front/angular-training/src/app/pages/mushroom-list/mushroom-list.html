@@ -1,0 +1,64 @@
+<h1>Liste des champignons</h1>
+
+@if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+}
+
+@if (mushrooms.length === 0 && !errorMessage) {
+  <p>Aucun champignon trouvé.</p>
+}
+
+@for (mushroom of mushrooms; track mushroom.id) {
+  <article>
+    <h2>{{ mushroom.name }}</h2>
+    <p><i>{{ mushroom.scientificName }}</i></p>
+    <p>{{ mushroom.description }}</p>
+    <p>Comestibilité : {{ mushroom.edibility }}</p>
+    <p>Saison : {{ mushroom.season }}</p>
+  </article>
+}
+
+<h1>Ajouter un champignon</h1>
+
+<form [formGroup]="form" (ngSubmit)="createMushroom()">
+
+  <label>
+    Nom :
+    <input type="text" formControlName="name">
+  </label>
+
+  <label>
+    Nom scientifique :
+    <input type="text" formControlName="scientificName">
+  </label>
+
+  <label>
+    Description :
+    <textarea formControlName="description"></textarea>
+  </label>
+
+  <label>
+    Comestibilité :
+    <select formControlName="edibility">
+      <option value="EDIBLE">Comestible</option>
+      <option value="INEDIBLE">Non comestible</option>
+      <option value="TOXIC">Toxique</option>
+      <option value="UNKNOWN">Inconnue</option>
+    </select>
+  </label>
+
+  <label>
+    Saison :
+    <select formControlName="season">
+      <option value="SPRING">Printemps</option>
+      <option value="SUMMER">Été</option>
+      <option value="AUTUMN">Automne</option>
+      <option value="WINTER">Hiver</option>
+    </select>
+  </label>
+
+  <button type="submit">Créer le champignon</button>
+
+</form>
+
+<hr>
