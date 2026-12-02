@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Mushroom } from '../../models/mushroom.model';
 import { MushroomService } from '../../services/mushroom.service';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { signal } from '@angular/core';
+import { finalize } from 'rxjs';
+
 @Component({
   selector: 'app-mushroom-list',
   standalone: true,
@@ -11,8 +14,9 @@ import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angul
 })
 export class MushroomList implements OnInit {
   
-  mushrooms: Mushroom[] = [];
-  errorMessage: string | null = null;
+  mushrooms = signal<Mushroom[]>([]);  
+  errorMessage = signal<string | null>(null);
+  isLoading = signal(true);
   form: FormGroup<{
     name: FormControl<string | null>;
     scientificName: FormControl<string | null>;
@@ -34,44 +38,25 @@ export class MushroomList implements OnInit {
   }
   
   ngOnInit(): void {
-    
-    this.mushroomService.getAllMushrooms().subscribe({
+    this.isLoading.set(true);
+    this.mushroomService.getAllMushrooms()
+    .pipe(
+      finalize(() => {
+        this.isLoading.set(false);
+      })
+    )
+    .subscribe({
       next: (data) => {
-        this.mushrooms = data;
-        this.errorMessage = null;
+        this.mushrooms.set(data);
+        this.errorMessage.set(null);
       },
       error: (error) => {
         console.error(error);
-        this.errorMessage = 'Impossible de récupérer les champignons.';
+        this.errorMessage.set('Impossible de récupérer les champignons.');
       }
     });
 
   }
 
-  createMushroom(): void {
-    if (this.form.invalid) {
-      return;
-    }
 
-    const newMushroom = this.form.getRawValue() as Mushroom;
-
-    this.mushroomService.createMushroom(newMushroom).subscribe({
-      next: (createdMushroom) => {
-        this.mushrooms.push(createdMushroom);
-        this.form.reset({
-          name: '',
-          scientificName: '',
-          description: '',
-          edibility: 'UNKNOWN',
-          season: 'AUTUMN'
-        });
-      },
-      error: (error) => {
-        console.error(error);
-        this.errorMessage = 'Impossible de créer le champignon.';
-      }
-    });
-  }
-
-  
 }

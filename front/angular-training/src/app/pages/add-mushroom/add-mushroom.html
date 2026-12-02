@@ -1,0 +1,54 @@
+<h1>Ajouter un champignon</h1>
+
+<form [formGroup]="form" (ngSubmit)="createMushroom()">
+
+  <label>
+    Nom :
+    <input type="text" formControlName="name">
+    @if (isFieldInvalid('name')) {
+        @if (form.controls.name.hasError('required')) {
+            <p class="error">Le nom est obligatoire.</p>
+        }
+
+        @if (form.controls.name.hasError('minlength')) {
+            <p class="error">Minimum 2 caractères.</p>
+        }
+    }
+
+  </label>
+ 
+  <label>
+    Nom scientifique :
+    <input type="text" formControlName="scientificName">
+  </label>
+
+  <label>
+    Description :
+    <textarea formControlName="description"></textarea>
+  </label>
+
+  <label>
+    Comestibilité :
+    <select formControlName="edibility">
+      <option value="EDIBLE">Comestible</option>
+      <option value="INEDIBLE">Non comestible</option>
+      <option value="TOXIC">Toxique</option>
+      <option value="UNKNOWN">Inconnue</option>
+    </select>
+  </label>
+
+  <label>
+    Saison :
+    <select formControlName="season">
+      <option value="SPRING">Printemps</option>
+      <option value="SUMMER">Été</option>
+      <option value="AUTUMN">Automne</option>
+      <option value="WINTER">Hiver</option>
+    </select>
+  </label>
+
+  <button type="submit" [disabled]="form.invalid">Créer le champignon</button>
+
+</form>
+
+<hr>

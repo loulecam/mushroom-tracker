@@ -1,0 +1,95 @@
+:host {
+    display: block;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 6%;
+    background: #254c36;
+    color: #f5f7f2;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #f5f7f2;
+    text-decoration: none;
+}
+
+.logo-icon {
+    font-size: 30px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Menu */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.item {
+    padding: 10px 16px;
+
+    color: #e0eadf;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
+/* Bouton Ajouter */
+
+.add-button {
+    background: #e4edcf;
+    color: #254c36;
+}
+
+.add-button:hover {
+    background: #f1f5e5;
+    color: #254c36;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+    }
+}
