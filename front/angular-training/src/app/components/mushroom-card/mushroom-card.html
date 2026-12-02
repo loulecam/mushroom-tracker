@@ -1,1 +1,8 @@
-<p>mushroom-card works!</p>
+<article>
+      <h2>{{ mushroom.name }}</h2>
+      <p><i>{{ mushroom.scientificName }}</i></p>
+      <p>{{ mushroom.description }}</p>
+      <p>Comestibilité : {{ mushroom.edibility }}</p>
+      <p>Saison : {{ mushroom.season }}</p>
+      <button (click)="deleteMushroom()">Supprimer</button>
+</article>

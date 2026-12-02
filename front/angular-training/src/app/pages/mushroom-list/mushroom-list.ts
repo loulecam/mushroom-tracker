@@ -4,11 +4,12 @@ import { MushroomService } from '../../services/mushroom.service';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { signal } from '@angular/core';
 import { finalize } from 'rxjs';
+import { MushroomCard } from '../../components/mushroom-card/mushroom-card';
 
 @Component({
   selector: 'app-mushroom-list',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MushroomCard],
   templateUrl: './mushroom-list.html',
   styleUrl: './mushroom-list.css',
 })
@@ -56,6 +57,10 @@ export class MushroomList implements OnInit {
       }
     });
 
+  }
+
+  deleteMushroom(id : number): void {
+    this.mushroomService.deleteMushroom(id);
   }
 
 

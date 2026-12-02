@@ -8,7 +8,6 @@ import { Mushroom } from '../models/mushroom.model';
   providedIn: 'root',
 })
 export class MushroomService {
-
   private apiUrl = 'http://localhost:8080/mushrooms';
 
   constructor(private http: HttpClient) {}
@@ -19,6 +18,10 @@ export class MushroomService {
 
   createMushroom(mushroom: Mushroom): Observable<Mushroom> {
     return this.http.post<Mushroom>(this.apiUrl, mushroom);
+  }
+
+  deleteMushroom(id: number) {
+    throw new Error('Method not implemented.');
   }
 
 }

@@ -1,0 +1,61 @@
+/* Liste des champignons */
+hr {
+  max-width: 900px;
+  margin: 0 auto 32px;
+  border: none;
+  border-top: 1px solid #dce5d9;
+}
+
+article {
+  max-width: 844px;
+  margin: 0 auto 16px;
+  padding: 22px 28px;
+  background: white;
+  border: 1px solid #e1e9df;
+  border-left: 5px solid #6b956f;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(35, 65, 42, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(35, 65, 42, 0.09);
+}
+
+article h2 {
+  margin: 0 0 8px;
+  color: #356b45;
+  font-size: 21px;
+}
+
+article p {
+  margin: 7px 0;
+  color: #59665c;
+  line-height: 1.5;
+}
+
+article p:first-of-type {
+  color: #7a897d;
+}
+
+article p:last-child {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Messages */
+:host > p {
+  max-width: 900px;
+  margin: 12px auto;
+  color: #657568;
+}
+
+
+
+@media (max-width: 600px) {
+ 
+  article {
+    padding: 18px;
+  }
+}
